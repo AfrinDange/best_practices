@@ -1,3 +1,5 @@
+"""Entry point script for MNIST training with PyTorch and Weights & Biases."""
+
 import argparse
 import torch
 import wandb
@@ -7,13 +9,23 @@ from train import Trainer
 
 
 def main():
-    parser = argparse.ArgumentParser(description="MNIST Digit Recognition Trainer")
-    parser.add_argument("--batch_size", type=int, default=64)
-    parser.add_argument("--lr", type=float, default=1e-3)
-    parser.add_argument("--epochs", type=int, default=5)
-    parser.add_argument("--project", type=str, default="mnist-pytorch")
+    """Parse arguments, initialize components, and run training."""
+    parser = argparse.ArgumentParser(description="Train MNIST CNN with PyTorch.")
     parser.add_argument(
-        "--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu"
+        "--batch_size", type=int, default=64, help="Batch size for training."
+    )
+    parser.add_argument("--lr", type=float, default=1e-3, help="Learning rate.")
+    parser.add_argument(
+        "--epochs", type=int, default=5, help="Number of training epochs."
+    )
+    parser.add_argument(
+        "--project", type=str, default="mnist-pytorch", help="W&B project name."
+    )
+    parser.add_argument(
+        "--device",
+        type=str,
+        default="cuda" if torch.cuda.is_available() else "cpu",
+        help="Computation device.",
     )
     args = parser.parse_args()
 
@@ -31,7 +43,6 @@ def main():
         epochs=config.epochs,
     )
     trainer.train()
-
     wandb.finish()
 
 
