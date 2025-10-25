@@ -1,5 +1,8 @@
 """Entry point script for MNIST training with PyTorch and Weights & Biases."""
 
+import warnings
+
+warnings.filterwarnings("ignore", category=UserWarning)
 import argparse
 import torch
 import wandb
